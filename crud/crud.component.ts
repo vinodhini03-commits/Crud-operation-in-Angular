@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ServiceService } from '../../src/app/service.service';
 import { HttpClient } from '@angular/common/http';
 
-import { CrudserviceService } from '../../src/app/crudservice.service';
+import { CrudserviceService } from '../crudservice.service';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 
