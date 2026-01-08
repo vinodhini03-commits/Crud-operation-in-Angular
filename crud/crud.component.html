@@ -1,0 +1,39 @@
+<div class="container">
+<form [formGroup]="myForms">
+    <label>Employee Name</label>
+    <input type="text" placeholder="Enter Your Name" class="form-input" formControlName="Ename">
+     <label>Employee Post</label>
+    <input type="text" placeholder="Enter Your Designation" class="form-input" formControlName="Epost">
+     <label>Employee Salary</label>
+    <input type="Number" placeholder="Enter Your Salary"  class="form-input" formControlName="Esalary">
+     <label>Employee Address</label>
+    <input type="text" placeholder="Enter Your Address"  class="form-input" formControlName="Eaddress">
+    <!-- <button type="submit" class="btn" (click)="save()">Save Details</button>
+     -->
+    <button type="submit" class="btn" (click)="save()">
+     {{ isEditId ? 'Update Details' : 'Save Details' }}
+    </button>
+</form><br>
+</div>
+<table border="2">
+  <tr>
+    <th>Employee Name</th>
+    <th>Employee Post</th>
+    <th>Employee Salary</th>
+    <th>Employee Address</th>
+    <th>Action</th>
+  </tr>
+  <tr *ngFor="let value of data let i=index" >
+    
+    <td>{{value.Ename}}</td>
+    <td>{{value.Epost}}</td> 
+    <td>{{value.Esalary}}</td>
+    <td>{{value.Eaddress}}</td>
+    <td>
+    
+      <button (click)="edit(value)">Edit</button>
+      <button (click)="del(value.id)">Delete</button>
+    </td>
+    
+  </tr>
+</table> 
